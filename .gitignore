@@ -1,0 +1,9 @@
+node_modules
+.env
+.env.*
+!.env.example
+.DS_Store
+data/speaker.json
+data/uploads/*
+!data/uploads/.gitkeep
+coverage

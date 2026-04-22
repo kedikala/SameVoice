@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SameVoice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-noise" aria-hidden="true"></div>
+    <main class="shell">
+      <section class="hero-stage reveal reveal-1">
+        <div class="hero-copy">
+          <p class="eyebrow">SameVoice</p>
+          <h1>Capture one voice. Return another language in the same identity.</h1>
+          <p class="lede">Record a voice, choose a language lane, and hear live translation come back in the same identity.</p>
+
+          <div class="story-band">
+            <article class="story-card">
+              <p class="story-index">01</p>
+              <h2>Prepare the playback voice</h2>
+              <p>Capture one clean 15-30 second sample.</p>
+            </article>
+            <article class="story-card">
+              <p class="story-index">02</p>
+              <h2>Open a source to target lane</h2>
+              <p>Start translation, speak, and monitor the return.</p>
+            </article>
+          </div>
+
+          <p id="app-status" class="status-banner">Loading runtime status...</p>
+        </div>
+
+        <aside class="hero-console reveal reveal-2">
+          <div class="console-header">
+            <div>
+              <p class="section-kicker">Live Readiness</p>
+              <h2>Session overview</h2>
+            </div>
+            <span id="session-status" class="badge muted">Setup required</span>
+          </div>
+
+          <div class="console-metrics">
+            <article class="metric-card">
+              <p class="metric-label">Runtime stack</p>
+              <div id="runtime-capabilities" class="capability-list">
+                <span class="capability-chip muted">Checking services</span>
+              </div>
+            </article>
+            <article class="metric-card">
+              <p class="metric-label">Current lane</p>
+              <p id="session-pair-preview" class="pair-preview">Choose a source and target language.</p>
+              <p id="flow-mode" class="micro-copy">Voice playback is preferred when available.</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-label">Voice profile</p>
+              <div class="metric-inline">
+                <span id="voice-status" class="badge muted">Checking...</span>
+              </div>
+              <p id="voice-profile-meta" class="micro-copy">Checking local voice status.</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-label">Models</p>
+              <p id="model-meta" class="micro-copy">Fetching provider details.</p>
+            </article>
+          </div>
+
+          <div class="console-footer">
+            <p class="metric-label">Telemetry</p>
+            <p id="session-telemetry" class="telemetry-line">Counters appear here during a run.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="panel prep-panel reveal reveal-2">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Step 1</p>
+              <h2>Build the playback voice</h2>
+            </div>
+            <span id="prep-readiness" class="badge muted">Sample missing</span>
+          </div>
+
+          <p class="note">Record one clean clip in a quiet room, then enroll it as the playback voice.</p>
+
+          <div class="focus-grid">
+            <article class="focus-card">
+              <p class="focus-label">Use Case</p>
+              <h3>One speaker, one preserved identity</h3>
+              <p>The translated voice should still sound like the same person.</p>
+            </article>
+            <article class="focus-card">
+              <p class="focus-label">Recording Brief</p>
+              <h3>15-30 seconds, steady cadence</h3>
+              <p>Keep mic distance steady and avoid background noise.</p>
+            </article>
+          </div>
+
+          <div class="grid">
+            <label>
+              <span>Profile name</span>
+              <input id="speaker-name" type="text" placeholder="Field Interpreter Voice" />
+            </label>
+          </div>
+
+          <article class="recorder-card">
+            <div class="card-heading">
+              <div>
+                <p class="focus-label">Sample Recorder</p>
+                <h3>Capture your enrollment clip</h3>
+              </div>
+              <p id="sample-progress-label" class="progress-copy">0% of the recommended range</p>
+            </div>
+
+            <div class="sample-progress" aria-hidden="true">
+              <div id="sample-progress-fill" class="sample-progress-fill"></div>
+            </div>
+
+            <div class="controls controls-dual">
+              <button id="record-start-btn">Start sample</button>
+              <button id="record-stop-btn" disabled>Stop sample</button>
+            </div>
+
+            <p id="sample-meta" class="meta">No recording yet. Aim for 15-30 seconds.</p>
+            <p id="enroll-message" class="status-line"></p>
+          </article>
+
+          <div class="controls controls-stack">
+            <button id="enroll-btn" class="primary" disabled>Create voice profile</button>
+            <button id="delete-voice-btn" class="danger" disabled>Delete local voice profile</button>
+          </div>
+
+          <p id="enroll-requirements" class="meta compact-meta">Voice cloning needs an API key, a profile name, and a 15-30 second sample.</p>
+        </section>
+
+        <section class="panel mission-panel reveal reveal-3">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Step 2</p>
+              <h2>Run the translation lane</h2>
+            </div>
+            <div class="session-mini-status">
+              <span class="signal-dot"></span>
+              <span class="micro-copy">Mic, transcript, translation, playback</span>
+            </div>
+          </div>
+
+          <div class="grid grid-two">
+            <label>
+              <span>Source language</span>
+              <select id="source-language"></select>
+            </label>
+            <label>
+              <span>Target language</span>
+              <select id="target-language"></select>
+            </label>
+          </div>
+
+          <label class="toggle-row">
+            <input id="voice-playback" type="checkbox" />
+            <span>Route translated speech back through the cloned voice when available</span>
+          </label>
+
+          <p id="voice-priority-note" class="status-callout">
+            Best mode: translated speech played back through your cloned voice.
+          </p>
+
+          <div class="controls controls-stack">
+            <button id="start-btn" class="primary" disabled>Start translation</button>
+            <button id="stop-btn" disabled>Stop</button>
+          </div>
+
+          <p id="live-message" class="status-banner compact">
+            Choose different source and target languages.
+          </p>
+
+          <div class="output-grid">
+            <article class="output-card">
+              <div class="card-heading">
+                <div>
+                  <p id="transcript-label" class="output-label">Source transcript</p>
+                  <h3>Live capture</h3>
+                </div>
+                <span id="transcript-count" class="counter-pill">0 segments</span>
+              </div>
+              <div id="transcript" class="output-text">Waiting for speech...</div>
+              <div id="transcript-partial" class="output-partial">Live partials appear here.</div>
+            </article>
+
+            <article class="output-card accent-card">
+              <div class="card-heading">
+                <div>
+                  <p id="translation-label" class="output-label">Target translation</p>
+                  <h3 class="playback-heading">
+                    Spoken return
+                    <span id="playback-indicator" class="playback-indicator" aria-hidden="true">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </span>
+                  </h3>
+                </div>
+                <span id="translation-count" class="counter-pill">0 segments</span>
+              </div>
+              <div id="translation" class="output-text">Translation will appear here...</div>
+              <div id="translation-status" class="output-partial">Finalized segments translate automatically.</div>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <audio id="player" hidden></audio>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

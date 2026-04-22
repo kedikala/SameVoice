@@ -1,0 +1,17 @@
+{
+  "name": "samevoice",
+  "version": "0.1.0",
+  "description": "Local-first realtime speech translation app with OpenAI and optional ElevenLabs voice playback.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch-path=server --watch-path=public server/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "multer": "^2.0.0"
+  }
+}
